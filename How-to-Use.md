@@ -57,4 +57,11 @@ It has a Feature Model that looks like in the image given below.
 
 ## Multi-Level Configuration
 Multi-Level Configuration is used for a special case of product configuration, where step-by-step feature selection is required in the product configuration process. For this case, we will use the Payment Gateway case study where there is a need to choose the vendors first and then based on the chosen vendors, we will choose the features. This is a perfect example that needs the multi-level configuration.
-1. 
+
+1. Right click on the root project (for Payment Gateway case study, it is the paymentgateway folder) and click FeatureIDE > WinVMJ > Multi Level Configuration
+
+![image](https://github.com/user-attachments/assets/047381c0-93bb-493a-aee6-e7bebe931e1e)
+
+![image](https://github.com/user-attachments/assets/42863fca-a32e-4c73-984b-92f899103202)
+
+ 
