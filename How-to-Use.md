@@ -35,4 +35,8 @@ The Bank Account case study is used to simulate simple transactions in banking s
 
 ![image](https://github.com/user-attachments/assets/dafed194-79f4-4a6f-bbfd-cd730bf681f3)
 
-7. 
+7. After preparing the configuration file, the next step is to generate the product based on the configuration file. The first thing to do is to select the configuration that is made before as the current configuration file in the FeatureIDE. Right click on the configuration file, click on FeatureIDE, and click on "Set as Current Configuration"
+
+![image](https://github.com/user-attachments/assets/a1b8df2e-6288-439a-a0b9-4285e20d7018)
+
+8. 
