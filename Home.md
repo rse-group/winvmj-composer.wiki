@@ -3,4 +3,4 @@
 This wiki contains all the information needed in using WinVMJ Composer, a tool that is designed to support Software Product Line generation that utilize the WinVMJ framework. The contents of this wiki include, but are not limited to, installation guidelines for WinVMJ Composer, product generation procedures, and product compilation steps
 
 ## WinVMJ Composer Installation
-To use the WinVMJ Composer, first you will need to use Eclipse IDE with FeatureIDE installed as the WinVMJ Composer runs in the Eclipse IDE with the support of FeatureIDE. You can install FeatureIDE in the Eclipse IDE by following the guide from the official FeatureIDE page [here](https://featureide.github.io/).
+To use the WinVMJ Composer, first you will have Eclipse IDE with FeatureIDE installed as the WinVMJ Composer runs in the Eclipse IDE with the support of FeatureIDE. You can install FeatureIDE in the Eclipse IDE by following the guide from the official FeatureIDE page [here](https://featureide.github.io/).
