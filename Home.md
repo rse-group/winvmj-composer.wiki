@@ -10,4 +10,8 @@ To use the WinVMJ Composer, first you will have Eclipse IDE with FeatureIDE inst
 
 2. In the "Work with" field, add https://amanah.cs.ui.ac.id/priceside/winvmj-composer/staging/, click Add, and save with the name WinVMJ Composer.
 
-![image](https://github.com/user-attachments/assets/8e195f88-e166-4139-9372-58553454463a)
+![image](https://github.com/user-attachments/assets/06c7f782-d0ee-47f4-ac89-7438b29577b5)
+
+![image](https://github.com/user-attachments/assets/4b66b8a6-78c0-418c-afd1-68ddb6271536)
+
+3. 
