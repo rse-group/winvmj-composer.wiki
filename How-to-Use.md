@@ -10,10 +10,8 @@ This section will show how to use the WinVMJ Composer to generate product from a
 ## Single-Level Configuration
 To use WinVMJ Composer and generate product for Single-Level Configuration, we will use Bank Account case study as the example of product line that we will generate the product later on.
 
-The Bank Account case study is used to simulate simple transactions in banking systems, such as deposit and withdraw money. You can get this case study and use it by cloning this repository and accessing the williams/paper branch. 
-```
-https://gitlab.com/RSE-Lab-Fasilkom-UI/PricesIDE/bank-account-case-study/winvmj-account/-/tree/williams/paper?ref_type=heads
-```
+The Bank Account case study is used to simulate simple transactions in banking systems, such as deposit and withdraw money. You can get this case study and use it by cloning [this](https://gitlab.com/RSE-Lab-Fasilkom-UI/PricesIDE/bank-account-case-study/winvmj-account/-/tree/williams/paper?ref_type=heads) repository and accessing the williams/paper branch. 
+
 It has a Feature Model that looks like in the image given below.
 ![image](https://github.com/user-attachments/assets/73735e39-3a25-4732-b937-696d72bf4ea7)
 
