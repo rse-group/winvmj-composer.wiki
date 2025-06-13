@@ -8,4 +8,6 @@ This section will show how to use the WinVMJ Composer from generating product fr
 > Make sure that you have met the requirement needed to use WinVMJ Composer. Check on the Preparation page!
 
 ## Single-Level Configuration
-To use WinVMJ Composer
+To use WinVMJ Composer and generate product for Single-Level Configuration, we will use Bank Account case study as the example of product line that we will generate the product later on.
+1. Create a new configuration file by right-clicking the configs folder, click New, and choose Other
+![image](https://github.com/user-attachments/assets/c38881e9-012d-4a0e-9a0f-99691ed6a3f2)
