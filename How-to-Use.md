@@ -48,3 +48,7 @@ The Bank Account case study is used to simulate simple transactions in banking s
 ![image](https://github.com/user-attachments/assets/7a357af4-c345-4df3-bdd2-a77017e66a2f)
 
 10. A new folder called src-gen will automatically be generated that contains the compiled product based on the modules in the src folder. This is the final step in using WinVMJ Composer to generate a new product.
+
+## Multi-Level Configuration
+Multi-Level Configuration is used for a special case of product configuration, where step-by-step feature selection is required in the product configuration process. For this case, we will use the Payment Gateway case study where there is a need to choose the vendors first and then based on the chosen vendors, we will choose the features. This is a perfect example that needs the multi-level configuration.
+
