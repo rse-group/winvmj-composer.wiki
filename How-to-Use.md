@@ -39,4 +39,7 @@ The Bank Account case study is used to simulate simple transactions in banking s
 
 ![image](https://github.com/user-attachments/assets/a1b8df2e-6288-439a-a0b9-4285e20d7018)
 
-8. 
+8. If you see on your file explorer, if doesn't exist before, a new folder called src will automatically be generated. If you check the folder content, it will contain all the modules that are selected before in the configuration file.
+
+![image](https://github.com/user-attachments/assets/a7fc428f-c66b-4470-87b6-22f2295414b3)
+
