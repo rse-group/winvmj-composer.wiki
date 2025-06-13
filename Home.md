@@ -2,6 +2,11 @@
 
 This wiki contains all the information needed in using WinVMJ Composer, a tool that is designed to support Software Product Line generation that utilize the WinVMJ framework. The contents of this wiki include, but are not limited to, installation guidelines for WinVMJ Composer, product generation procedures, and product compilation steps
 
+## System Requirements
+In order to use the WinVMJ Composer, make sure that you meet the system requirement:
+- Java 17
+- Eclipse Modeling Tools (2023-12), you can find the download link [here](https://www.eclipse.org/downloads/packages/release/2023-12/r/eclipse-modeling-tools)!
+
 ## WinVMJ Composer Installation
 To use the WinVMJ Composer, first you will have Eclipse IDE with FeatureIDE installed as the WinVMJ Composer runs in the Eclipse IDE with the support of FeatureIDE. You can install FeatureIDE in the Eclipse IDE by following the guide from the official FeatureIDE page [here](https://featureide.github.io/). After having FeatureIDE installed in your Eclipse IDE, this is how you can install WinVMJ Composer.
 1. In your Eclipse IDE, click on Help -> Install New Software
