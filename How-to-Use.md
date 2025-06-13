@@ -22,5 +22,6 @@ The Bank Account case study is used to simulate simple transactions in banking s
 3. You can leave the Project and Format field as it is but you will need to fill the File name field that will represent the product name. Fill the File Name with your desired product name. For this example, the product name will be "HeroBank". After filling the field, click Finish.
 ![image](https://github.com/user-attachments/assets/7fb14a0b-8a26-49f8-b482-b47fc50192ef)
 
-4. You can see in the configs folder that a new file is created with the name of the file is the same as the File name field that you input. It contains all the available features in the product line that you can choose to be included in your product. [Notice that all the available features are exactly the same as the feature model defined before!]
+4. You can see in the configs folder that a new file is created with the name of the file is the same as the File name field that you input. It contains all the available features in the product line that you can choose to be included in your product. 
+> Notice that all the available features are exactly the same as the feature model defined before!
 ![image](https://github.com/user-attachments/assets/e4f4bc5d-bae6-482d-b86c-5f27391329e1)
