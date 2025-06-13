@@ -64,4 +64,12 @@ Multi-Level Configuration is used for a special case of product configuration, w
 
 ![image](https://github.com/user-attachments/assets/42863fca-a32e-4c73-984b-92f899103202)
 
- 
+2. Fill the Product Name field with your desired product name and then click Next. For this example, the product name will be "HeroPay"
+
+![image](https://github.com/user-attachments/assets/6e3b0e2a-5f90-43c2-bf06-71e5d6004df2)
+
+3. Check the check-box to choose the Vendor you want to have in your product. For this example, the "Midtrans" and "Oy" vendor will be chosen. (Quick Note: If you see above the feature selection section, there is a label that shows whether Local Configuration is valid or not. WinVMJ Composer determines its validity by checking the feature's constrains and if there are no constrains violated, then you are free to proceed to the Next page. But if not, you cannot proceed to the next page!)
+
+![image](https://github.com/user-attachments/assets/75df9997-109b-4642-8127-6ec239944e6e)
+
+
