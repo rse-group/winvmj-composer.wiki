@@ -72,4 +72,28 @@ Multi-Level Configuration is used for a special case of product configuration, w
 
 ![image](https://github.com/user-attachments/assets/75df9997-109b-4642-8127-6ec239944e6e)
 
+4. Now, check the check-box to choose the Features you want to have in your product. This is where the Multi Level Configuration is special. The Features that are available to choose are based on the previously chosen Vendors. It will show all of the available Features, but you can only choose Features that are available from the chosen vendors. You cannot choose the Features with the gray colored text.
+
+![image](https://github.com/user-attachments/assets/b22e3913-a96c-415e-9473-85e646a796d1)
+
+For this example, the "EWallet" and "RetailOrder" features are chosen. After finish choosing the features, click on Finish.
+
+![image](https://github.com/user-attachments/assets/5ae91180-d4c6-44e6-b0d8-5faaa1a8ab3a)
+
+5. A pop up will show up, telling you that the product configuration is finished and a configuration file has been generated. The generated configuration file contains all the vendors and features you chose before so that if you want to generate a new product with the same configuration, you can re-use the configuration file. (Also, notice that in the configs folder, the newly generated configuration file is selected as the current configuration)
+
+![image](https://github.com/user-attachments/assets/0662f533-3a6a-479e-b2de-4b84763aeb91)
+
+![image](https://github.com/user-attachments/assets/b8e30604-d4e1-40d0-b68a-11b7b58c0dca)
+
+6. If you see on your file explorer, if doesn't exist before, a new folder called src will automatically be generated. If you check the folder content, it will contain all the modules that are selected before.
+
+![image](https://github.com/user-attachments/assets/b121f8ed-7514-49c1-9253-a8fc4cee8729)
+
+7. The next step, also the final step for generating a new product, is to compile the generated src folder. Right click on the src folder and click on FeatureIDE > WinVMJ > Compile. Then, wait until the compile process is done.
+
+![image](https://github.com/user-attachments/assets/8a08a769-32a6-46ba-86da-6d9d10a95e8e)
+
+
+
 
