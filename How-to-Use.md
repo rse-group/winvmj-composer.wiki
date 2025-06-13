@@ -1,5 +1,5 @@
-# How to Use WinVMJ Composer
-This section will show how to use the WinVMJ Composer from generating product from a product line to compiling and running the product. To generate a product, first you will need to do product configuration to choose the features that you want to be included in your product. WinVMJ Composer supports two types of configuration:
+# How to Use WinVMJ Composer To Generate Product
+This section will show how to use the WinVMJ Composer to generate product from a product line. To generate a product, first you will need to do product configuration to choose the features that you want to be included in your product. WinVMJ Composer supports two types of configuration:
 1. Single-Level Configuration
 - Single-Level Configuration is used for regular product generation, where there are no specific needs needed for the configuration. 
 2. Multi-Level Configuration
