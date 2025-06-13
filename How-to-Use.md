@@ -24,4 +24,15 @@ The Bank Account case study is used to simulate simple transactions in banking s
 
 4. You can see in the configs folder that a new file is created with the name of the file is the same as the File name field that you input. It contains all the available features in the product line that you can choose to be included in your product. 
 > Notice that all the available features are exactly the same as the feature model defined before!
+
 ![image](https://github.com/user-attachments/assets/e4f4bc5d-bae6-482d-b86c-5f27391329e1)
+
+5. Now, you need to choose features that you want to be included in your product. For this case study, you are free to choose the features you want without anything to concern. But, feature model can contain constrains that needs to be considered in choosing the features. To choose the features that you want, check the check-box of the feature that you want to include.  For this example, the features that are chosen are: "Overdraft", "DailyLimit", and "InterestEstimation".
+
+![image](https://github.com/user-attachments/assets/dc47dd40-60f3-4a63-bdd4-58967d8e4095)
+
+6. Save the configuration file by pressing the Ctrl + S button or you can simply click on File and click Save.
+
+![image](https://github.com/user-attachments/assets/dafed194-79f4-4a6f-bbfd-cd730bf681f3)
+
+7. 
