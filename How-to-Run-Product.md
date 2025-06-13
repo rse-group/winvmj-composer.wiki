@@ -9,8 +9,10 @@ Before we run the product, there is an important thing need to be set up first. 
 
 ![image](https://github.com/user-attachments/assets/8189471a-3927-4c1f-891a-869c7d33179a)
 
+
 2. There are two fields that you need to change, which are the Location and Working Directory. Set the Location to be the run.bat file that is located in the src-gen/{product name} directory and set the Working Directory to be the src-gen/{product name} directory. For example, if your product name is HeroBank, then set the Location to be src-gen/HeroBank/run.bat and set the Working Directory to be src-gen/HeroBank.
 
 ![image](https://github.com/user-attachments/assets/6b380bd3-ef70-402f-ad72-c764b0370ebe)
+
 
 3. Click on Apply if you haven't clicked the button before, and click on Run.
