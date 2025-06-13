@@ -14,4 +14,14 @@ To use the WinVMJ Composer, first you will have Eclipse IDE with FeatureIDE inst
 
 ![image](https://github.com/user-attachments/assets/4b66b8a6-78c0-418c-afd1-68ddb6271536)
 
-3. 
+3. Open the drop-down menu and select WinVMJ Composer update site.
+![image](https://github.com/user-attachments/assets/7c57fa0b-4119-4428-bc5a-1aee0001bbe7)
+
+4. Check on the WinVMJ Composer check-box and click Next
+![image](https://github.com/user-attachments/assets/0a686475-5ea9-46ae-9747-36e8d8f44a6c)
+
+5. If you find error like this, don't panic and just follow the given instructions
+- If you see page this like this, just make sure to check these conditions and click Next
+![image](https://github.com/user-attachments/assets/37509096-5728-4595-a870-994738130d7d)
+
+
