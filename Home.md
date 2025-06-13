@@ -25,8 +25,10 @@ To use the WinVMJ Composer, first you will have Eclipse IDE with FeatureIDE inst
 ![image](https://github.com/user-attachments/assets/37509096-5728-4595-a870-994738130d7d)
 - The details of items that are going to be installed will be shown. Just click Next, accepts the terms of license agreement, and click Finish.
 
-- Check 
+- Check on the "https://amanah.cs.ui.ac.id" and click Trust Selected
 ![image](https://github.com/user-attachments/assets/d9d53bfe-dcc0-48ae-850a-e657be2a4833)
+
+- Wait until the process is finished.
 
 
 
