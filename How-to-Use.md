@@ -43,3 +43,8 @@ The Bank Account case study is used to simulate simple transactions in banking s
 
 ![image](https://github.com/user-attachments/assets/a7fc428f-c66b-4470-87b6-22f2295414b3)
 
+9. The next step, also the final step for generating a new product, is to compile the generated src folder. Right click on the src folder and click on FeatureIDE > WinVMJ > Compile. Then, wait until the compile process is done.
+
+![image](https://github.com/user-attachments/assets/7a357af4-c345-4df3-bdd2-a77017e66a2f)
+
+10. A new folder called src-gen will automatically be generated that contains the compiled product based on the modules in the src folder. This is the final step in using WinVMJ Composer to generate a new product.
