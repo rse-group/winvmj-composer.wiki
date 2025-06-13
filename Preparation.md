@@ -1,13 +1,9 @@
-# Welcome to the WinVMJ Composer Wiki!
-
-This wiki contains all the information needed in using WinVMJ Composer, a tool that is designed to support Software Product Line generation that utilize the WinVMJ framework. The contents of this wiki include, but are not limited to, installation guidelines for WinVMJ Composer, product generation procedures, and product compilation steps
-
-## System Requirements
+# System Requirements
 In order to use the WinVMJ Composer, make sure that you meet the system requirement and have these apps installed in your device:
 - Java 17
 - Eclipse Modeling Tools (2023-12), you can find the download link [here](https://www.eclipse.org/downloads/packages/release/2023-12/r/eclipse-modeling-tools)!
 
-## WinVMJ Composer Installation
+# WinVMJ Composer Installation
 1. In your Eclipse IDE, click on Help -> Install New Software
 
 ![image](https://github.com/user-attachments/assets/34128df7-a8fa-4cd3-8e0c-d16bbe1da233)
