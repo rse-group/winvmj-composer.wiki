@@ -95,6 +95,6 @@ For this example, the "EWallet" and "RetailOrder" features are chosen. After fin
 ![image](https://github.com/user-attachments/assets/8a08a769-32a6-46ba-86da-6d9d10a95e8e)
 
 ## Next Step
-After knowing and being able to generate new product from a product line, the last thing you need to do is to run the product. Check on the next page!
+After knowing and being able to generate new product from a product line, the last thing you need to do is to run the product. Check on the next page by [clicking here!](https://github.com/rse-group/winvmj-composer/wiki/How-to-Run-Product)
 
 
