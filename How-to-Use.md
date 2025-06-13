@@ -9,5 +9,18 @@ This section will show how to use the WinVMJ Composer from generating product fr
 
 ## Single-Level Configuration
 To use WinVMJ Composer and generate product for Single-Level Configuration, we will use Bank Account case study as the example of product line that we will generate the product later on.
+
+The Bank Account case study is used to simulate simple transactions in banking systems, such as deposit and withdraw money. It has a Feature Model that looks like in the image given below.
+![image](https://github.com/user-attachments/assets/73735e39-3a25-4732-b937-696d72bf4ea7)
+
 1. Create a new configuration file by right-clicking the configs folder, click New, and choose Other
 ![image](https://github.com/user-attachments/assets/c38881e9-012d-4a0e-9a0f-99691ed6a3f2)
+
+2. Click on the FeatureIDE's Configuration File and click Next
+![image](https://github.com/user-attachments/assets/1cfd40f9-1565-4656-bad5-e6d79ba1a0b2)
+
+3. You can leave the Project and Format field as it is but you will need to fill the File name field that will represent the product name. Fill the File Name with your desired product name. For this example, the product name will be "HeroBank". After filling the field, click Finish.
+![image](https://github.com/user-attachments/assets/7fb14a0b-8a26-49f8-b482-b47fc50192ef)
+
+4. You can see in the configs folder that a new file is created with the name of the file is the same as the File name field that you input. It contains all the available features in the product line that you can choose to be included in your product. 
+![image](https://github.com/user-attachments/assets/e4f4bc5d-bae6-482d-b86c-5f27391329e1)
