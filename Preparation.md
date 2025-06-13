@@ -1,6 +1,7 @@
 # System Requirements
 In order to use the WinVMJ Composer, make sure that you meet the system requirement and have these apps installed in your device:
 - Java 17
+- PostgreSQL 11
 - Eclipse Modeling Tools (2023-12), you can find the download link [here](https://www.eclipse.org/downloads/packages/release/2023-12/r/eclipse-modeling-tools)!
 
 # WinVMJ Composer Installation
