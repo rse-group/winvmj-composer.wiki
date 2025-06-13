@@ -36,4 +36,4 @@ In order to use the WinVMJ Composer, make sure that you meet the system requirem
 
 > You can also install Eclipse PricesIDE, an Eclipse Modeling Tools that is equipped with all required plugins to support Software Product Line, including the WinVMJ Composer Plugin. You can install the latest version of PricesIDE [here](https://rse-lab-fasilkom-ui.gitlab.io/PricesIDE/user-manual-prices-ide/index.html).
 
-After preparing all the required apps to use the WinVMJ Composer, you can proceed to the next page that will explain how to use WinVMJ Composer to generate product from a product line.
+After preparing all the required apps to use the WinVMJ Composer, you can proceed to the next page that will explain how to use WinVMJ Composer to generate product from a product line. 
