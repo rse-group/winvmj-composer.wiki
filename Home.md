@@ -5,4 +5,5 @@ This wiki contains all the information needed in using WinVMJ Composer, a tool t
 ## WinVMJ Composer Installation
 To use the WinVMJ Composer, first you will have Eclipse IDE with FeatureIDE installed as the WinVMJ Composer runs in the Eclipse IDE with the support of FeatureIDE. You can install FeatureIDE in the Eclipse IDE by following the guide from the official FeatureIDE page [here](https://featureide.github.io/). After having FeatureIDE installed in your Eclipse IDE, this is how you can install WinVMJ Composer.
 1. In your Eclipse IDE, click on Help -> Install New Software
+
 ![image](https://github.com/user-attachments/assets/34128df7-a8fa-4cd3-8e0c-d16bbe1da233)
