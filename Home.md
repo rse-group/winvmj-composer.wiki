@@ -23,5 +23,11 @@ To use the WinVMJ Composer, first you will have Eclipse IDE with FeatureIDE inst
 5. If you find error like this, don't panic and just follow the given instructions
 - If you see page this like this, just make sure to check these conditions: "Install fewer items than originally requested" & "Update items already installed" and click Next
 ![image](https://github.com/user-attachments/assets/37509096-5728-4595-a870-994738130d7d)
+- The details of items that are going to be installed will be shown. Just click Next, accepts the terms of license agreement, and click Finish.
+
+- Check 
+![image](https://github.com/user-attachments/assets/d9d53bfe-dcc0-48ae-850a-e657be2a4833)
+
+
 
 
