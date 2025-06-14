@@ -9,17 +9,21 @@ In order to use the WinVMJ Composer, make sure that you meet the system requirem
 
 ![image](https://github.com/user-attachments/assets/34128df7-a8fa-4cd3-8e0c-d16bbe1da233)
 
+
 2. In the "Work with" field, add https://amanah.cs.ui.ac.id/priceside/winvmj-composer/staging/, click Add, and save with the name WinVMJ Composer.
 
 ![image](https://github.com/user-attachments/assets/06c7f782-d0ee-47f4-ac89-7438b29577b5)
 
 ![image](https://github.com/user-attachments/assets/4b66b8a6-78c0-418c-afd1-68ddb6271536)
 
+
 3. Open the drop-down menu and select WinVMJ Composer update site.
 ![image](https://github.com/user-attachments/assets/7c57fa0b-4119-4428-bc5a-1aee0001bbe7)
 
+
 4. Check on the WinVMJ Composer check-box and click Next
 ![image](https://github.com/user-attachments/assets/0a686475-5ea9-46ae-9747-36e8d8f44a6c)
+
 
 5. If you find error like this, don't panic and just follow the given instructions
 - If you see page this like this, just make sure to check these conditions: "Install fewer items than originally requested" & "Update items already installed" and click Next
