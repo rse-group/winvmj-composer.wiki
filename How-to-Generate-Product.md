@@ -8,7 +8,7 @@ This section will show how to use the WinVMJ Composer to generate product from a
 > ⚠️ Before you begin: Make sure you meet all the prerequisites for using WinVMJ Composer. Please refer to the Preparation page for details.
 
 ## Single-Level Configuration
-To use WinVMJ Composer and generate product for Single-Level Configuration, we will use Bank Account case study as the example of product line that we will generate the product later on.
+To demonstrate how to use the WinVMJ Composer for Single-Level Configuration, we will use the Bank Account case study as an example of a product line from which a product will be generated.
 
 The Bank Account case study is used to simulate simple transactions in banking systems, such as deposit and withdraw money. You can get this case study and use it by cloning [this](https://gitlab.com/RSE-Lab-Fasilkom-UI/PricesIDE/bank-account-case-study/winvmj-account/-/tree/williams/paper?ref_type=heads) repository and accessing the williams/paper branch. 
 
