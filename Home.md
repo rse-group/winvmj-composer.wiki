@@ -5,6 +5,8 @@ This wiki contains all the information needed in using WinVMJ Composer, a tool t
 ## List of Contents
 [1. Preparation](https://github.com/rse-group/winvmj-composer/wiki/Preparation)
 
-[2. How to Generate Product](https://github.com/rse-group/winvmj-composer/wiki/How-to-Generate-Product)
+[2. How to Code](https://github.com/rse-group/winvmj-composer/wiki/How-to-code)  
 
-[3. How to Run Product](https://github.com/rse-group/winvmj-composer/wiki/How-to-Run-Product)
+[3. How to Generate Product](https://github.com/rse-group/winvmj-composer/wiki/How-to-Generate-Product)
+
+[4. How to Run Product](https://github.com/rse-group/winvmj-composer/wiki/How-to-Run-Product)
