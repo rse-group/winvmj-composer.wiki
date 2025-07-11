@@ -1,0 +1,280 @@
+# How to code 
+
+## Payment Gateway
+To demonstrate how to implement the core and delta modules in the WinVMJ Composer, we will use the Payment Gateway case study as an example, where Disbursement serves as the core module and Agent as the delta module.
+
+To demonstrate the core module. The following picture illustrates the structure of the core module named Disbursement. This module, contains the shared functionality such as the main disbursement entity (`DisbursementImpl`), service logic (`DisbursementServiceImpl`), controller (`DisbursementResourceImpl`) and extensibility support through decorator patterns (e.g. `DisbursementService`, `DisbursemenServiceComponent` and `DisbursementServiceDecorator`). These classes define the core behavior that is common across all disbursement variants.
+
+<img width="399" height="522" alt="Disbursement Full Eclipse" src="https://github.com/user-attachments/assets/ebcc6525-6bb2-4d00-995a-457f9e7a319b" />
+
+
+## Core Module Implemenatation
+
+### Model Layer
+
+#### `Disbursement` Class
+The model layer of the core module begins with the `Disbursement` interface, which defines the basic contract for all disbursement entities, including common methods like `getId()` and `setId()`.
+```java
+public interface Disbursement {
+	public UUID getId();
+	public void setId(UUID id);
+        ....
+}
+```
+
+#### `DisbursementResourceComponent` Class
+The abstract class `DisbursementComponent`, which serves as the base entity and includes core attributes such as `userId`, `accountNumber`, `amount`, `bankCode`, `status`, and other metadata. 
+```java
+@Entity
+@Table(name = "disbursement_comp")
+@Inheritance(strategy = InheritanceType.JOINED)	
+public abstract class DisbursementComponent implements Disbursement {
+	@Id
+	protected UUID id;
+	protected int userId;
+	protected String accountNumber;
+	protected String bankCode;
+	protected double amount;
+	protected String status;
+	protected String vendorName;
+	protected String vendorGeneratedId;
+	
+	@CreationTimestamp
+	@Column(name = "createdAt", updatable = false)
+	protected Date createdAt;
+	
+	public DisbursementComponent() { }
+
+	public DisbursementComponent(
+		UUID id, 
+		int userId, 
+		String accountNumber, 
+		double amount, 
+		String bankCode,
+		String status,
+		String vendorName,
+		String vendorGeneratedId
+	) {
+		this.id = id;
+		this.userId = userId;
+		this.accountNumber = accountNumber;
+		this.amount = amount;
+		this.bankCode = bankCode;
+		this.status = status;
+		this.vendorName = vendorName;
+		this.vendorGeneratedId = vendorGeneratedId;
+	}
+
+	public abstract UUID getId();
+	public abstract void setId(UUID id);
+}
+```
+
+#### `DisbursementDecorator` Class
+To support extensibility, the `DisbursementDecorator` class extends `DisbursementComponent` and wraps another `DisbursementComponent` instance, allowing subclasses to override or extend behavior using the decorator pattern. 
+```java
+public abstract class DisbursementDecorator extends DisbursementComponent {
+    protected DisbursementComponent record;
+    public DisbursementDecorator(DisbursementComponent record) {
+        this.id = UUID.randomUUID();
+        this.record = record;
+    }
+    public DisbursementDecorator() { }
+    public UUID getId() {
+        return record.getId();
+    }
+    public void setId(UUID id){
+        record.setId(id);
+    }
+    ....
+```
+
+#### Core Resource Implementation
+The `DisbursementImpl` class provides the concrete implementation of this base component and is used by default in the core module to represent disbursement records. 
+```java
+@Entity(name = "disbursement_impl")
+@Table(name = "disbursement_impl")
+public class DisbursementImpl extends DisbursementComponent {
+	public DisbursementImpl( UUID id, int userId, String accountNumber, double amount, String bankCode, String status, String vendorName, String vendorGeneratedId ) {
+		super(id, userId, accountNumber, amount, bankCode, status, vendorName, vendorGeneratedId);
+	}
+	public DisbursementImpl() { }
+	public UUID getId(){
+		return id;
+	}
+	public void setId(UUID id){
+		this.id = id;
+	}
+	....
+}
+```
+
+### Service Layer
+
+#### `DisbursementService` Interface
+Below illustrate the structure supporting the decorator pattern. The `DisbursementService` is an interface that defines the set of operations related to the disbursement processing, specifying the methods that must be implemented.
+```java
+public interface DisbursementService {
+    Disbursement createDisbursement(Map<String, Object> requestBody, Map<String, Object> response);
+    ....
+}
+```
+
+#### `DisbursementServiceComponent` Class
+The `DisbursementServiceComponent` provides an abstract base with shared behavior such as database access.
+```java
+public abstract class DisbursementServiceComponent implements DisbursementService {
+    protected RepositoryUtil<Disbursement> Repository;
+    public DisbursementServiceComponent() {
+        this.Repository = new RepositoryUtil<Disbursement>(
+                paymentgateway.disbursement.core.DisbursementComponent.class);
+    }
+    public abstract Disbursement createDisbursement(Map<String, Object> requestBody, Map<String, Object> response);
+    ....
+}
+```
+
+#### `DisbursementServiceDecorator` Class
+The `DisbursementServiceDecorator` wraps the `DisbursementServiceComponent`, allowing delta modules to extend the behavior dynamically without modifying the core logic.
+```java
+public abstract class DisbursementServiceDecorator extends DisbursementServiceComponent {
+    protected DisbursementServiceComponent record;
+    public DisbursementServiceDecorator(DisbursementServiceComponent record){
+        this.record = record;
+    }
+    public Disbursement createDisbursement(Map<String, Object> requestBody, Map<String, Object> response){
+        return record.createDisbursement(requestBody, response);
+    }
+    ....
+}
+```
+
+#### Core Logic Implementation
+The following code snippet shows the `createDisbursement` method in the Disbursement core module service layer. It constructs a disbursement entity using the `DisbursementFactory` with the class type `DisbursementImpl` from the core module. This code handles the disbursement creation, including parsing inputs and setting status. This method represents one of the common functionality shared across all disbursement variants.
+
+```java
+public class DisbursementServiceImpl extends DisbursementServiceComponent {
+    public Disbursement createDisbursement(Map<String, Object> requestBody, Map<String, Object> response){
+        ....
+        Disbursement disbursement = DisbursementFactory.createDisbursement(
+            "paymentgateway.disbursement.core.DisbursementImpl",
+            UUID.fromString(id),
+            userId,
+            account_number,
+            amount,
+            bank_code,
+            status.toUpperCase(),
+            vendorName,
+            vendorGeneratedId
+        );
+        ....
+    }
+}
+```
+
+### Resource Layer
+
+#### `DisbursementResource` Class
+The resource layer `DisbursementResource` defines the interface for handling requests,
+```java
+public interface DisbursementResource {
+    HashMap<String, Object> disbursement(VMJExchange vmjExchange);
+}
+```
+#### `DisbursementResourceComponent` Class
+The `DisbursementResourceComponent` serves as the abstract base controller
+```java
+public abstract class DisbursementResourceComponent implements DisbursementResource {
+    public DisbursementResourceComponent() { }
+    public abstract HashMap<String, Object> disbursement(VMJExchange vmjExchange);
+}
+```
+#### `DisbursementResourceDecorator` Class
+The `DisbursementResourceDecorator` allows the controller behavior to be extended without modifying core logic.
+```java
+public abstract class DisbursementResourceDecorator extends DisbursementResourceComponent {
+    protected DisbursementResourceComponent record;
+    public HashMap<String, Object> disbursement(VMJExchange vmjExchange) {
+        return record.disbursement(vmjExchange);
+    }
+}
+```
+
+#### Core Resource Implementation
+The `DisbursementResourceImpl` class is the concrete controller that exposes the endpoint via the @Route annotation, handles incoming payloads, delegates to the service layer for processing, and returns a structured response. This layered and decorator-based structure allows for flexible and modular extension across both the model and resource tiers.
+```java
+@Route(url = "call/disbursement", method = RequestMethod.POST)
+public HashMap<String, Object> disbursement(VMJExchange vmjExchange) {
+	Map<String, Object> requestBody = vmjExchange.getPayload(); 
+	Disbursement result = disbursementServiceImpl.createDisbursement(requestBody);
+	return result.toHashMap();
+}
+```
+
+
+## Deta Module Implementation
+The following picture illustrates the structure of the delta module named Agent, which introduces variability to the core module. This delta module includes specialized implementations of the service, controller, and model classes, each extending their respective decorators from the core disbursement module. The delta module employs the decorator pattern to extend the functionality of the core service without modifying it explicitly.
+
+<img width="357" height="249" alt="Agent Eclipse" src="https://github.com/user-attachments/assets/143e8670-1b22-4f3b-a493-ae15cd958016" />
+
+### Model Layer
+The following code illustrates the model implementation for the Agent delta module. Rather than defining a standalone disbursement entity, it extends the core functionality by wrapping an existing `DisbursementComponent` using the decorator pattern. The class `AgentImpl` inherits from `DisbursementDecorator` and enriches the core disbursement model with Agent specific fields, namely `agent_id` and `direction`.
+
+```java
+@Entity(name = "agent_impl")
+@Table(name = "agent_impl")
+public class AgentImpl extends DisbursementDecorator {
+	protected int agent_id;
+	protected String direction;
+	public AgentImpl(DisbursementComponent record, int agent_id, String direction) {
+                super(record);
+		this.agent_id = agent_id;
+		this.direction = direction;
+	}
+	public AgentImpl() {
+		super();
+	}
+	public int getAgentId() {
+		return agent_id;
+	}
+	public void setAgentId(int agent_id) {
+		this.agent_id = agent_id;
+	}
+	....
+}
+```
+
+### Serivce Layer
+The following code demonstrates the delta implementation for the Agent. Instead of creating a independent disbursement, it wraps the base disbursement from the core module with an extended class, `AgentImpl`, which contains additional fields such as `agent_id` and `direction`. The delta module decorates the core behavior and delegates part of the logic to the existing `record.createDisbursement()` method.
+
+```java
+public class DisbursementServiceImpl extends DisbursementServiceDecorator {
+    public DisbursementServiceImpl(DisbursementServiceComponent record) {
+    	super(record);
+    }
+    public Disbursement createDisbursement(Map<String, Object> requestBody, Map<String, Object> response) {
+        ....
+        Disbursement agentTransaction = DisbursementFactory.createDisbursement(
+            "paymentgateway.disbursement.agent.AgentImpl",
+            record.createDisbursement(requestBody, response),
+            agent_id,
+            direction
+        );
+        ....
+    }
+}
+```
+
+### Resource Layer
+The following code demonstrates the Agent delta module extends the resource layer by decorating the core controller and injecting a specialized service. `DisbursementResourceImpl` inherits from `DisbursementResourceDecorator`, allowing it to wrap an existing `DisbursementResourceComponent` without modifying the core implementation. Inside its constructor, it instantiates a new `DisbursementServiceImpl` using the provided `recordService`, enabling the controller to delegate requests to a service tailored for the Agent context. 
+
+```java
+public class DisbursementResourceImpl extends DisbursementResourceDecorator {
+	private DisbursementServiceImpl disbursementServiceImpl;
+
+	public DisbursementResourceImpl(DisbursementResourceComponent recordController, DisbursementServiceComponent recordService) {
+		super(recordController);
+		this.disbursementServiceImpl = new DisbursementServiceImpl(recordService);
+	}
+}
+```
