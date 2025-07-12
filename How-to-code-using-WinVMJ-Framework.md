@@ -1,7 +1,7 @@
 # How to code 
 
 ## Payment Gateway
-To demonstrate how to implement the core and delta modules in the WinVMJ Composer, we will use the Payment Gateway case study as an example, where Disbursement serves as the core module and Agent as the delta module.
+To demonstrate how to implement the core and delta modules using WinVMJ Framework, we will use the Payment Gateway case study as an example, where Disbursement serves as the core module and Agent as the delta module.
 
 To demonstrate the core module. The following picture illustrates the structure of the core module named Disbursement. This module, contains the shared functionality such as the main disbursement entity (`DisbursementImpl`), service logic (`DisbursementServiceImpl`), controller (`DisbursementResourceImpl`) and extensibility support through decorator patterns (e.g. `DisbursementService`, `DisbursemenServiceComponent` and `DisbursementServiceDecorator`). These classes define the core behavior that is common across all disbursement variants.
 
@@ -212,7 +212,7 @@ public HashMap<String, Object> disbursement(VMJExchange vmjExchange) {
 ```
 
 
-## Deta Module Implementation
+## Delta Module Implementation
 The following picture illustrates the structure of the delta module named Agent, which introduces variability to the core module. This delta module includes specialized implementations of the service, controller, and model classes, each extending their respective decorators from the core disbursement module. The delta module employs the decorator pattern to extend the functionality of the core service without modifying it explicitly.
 
 <img width="357" height="249" alt="Agent Eclipse" src="https://github.com/user-attachments/assets/143e8670-1b22-4f3b-a493-ae15cd958016" />
@@ -244,8 +244,8 @@ public class AgentImpl extends DisbursementDecorator {
 }
 ```
 
-### Serivce Layer
-The following code demonstrates the delta implementation for the Agent. Instead of creating a independent disbursement, it wraps the base disbursement from the core module with an extended class, `AgentImpl`, which contains additional fields such as `agent_id` and `direction`. The delta module decorates the core behavior and delegates part of the logic to the existing `record.createDisbursement()` method.
+### Service Layer
+The following code demonstrates the delta implementation for the Agent. Instead of creating a independent disbursement, it wraps the base disbursement from the core module, which contains additional fields such as `agent_id` and `direction`. The delta module decorates the core behavior and delegates part of the logic to the existing `record.createDisbursement()` method.
 
 ```java
 public class DisbursementServiceImpl extends DisbursementServiceDecorator {
