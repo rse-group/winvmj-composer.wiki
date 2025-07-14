@@ -11,8 +11,12 @@ To demonstrate the core module. The following picture illustrates the structure 
 ## Core Module Implemenatation
 
 ### Factory Pattern
+The factory pattern manages object creation and ensures the correct combination of core and delta components is instantiated based on the selected configuration, including the proper ordering of multiple delta modules when needed.
+
 
 #### `DisbursementFactory` class
+The `DisbursementFactory` is used to create an instance of the main module which is Disbursement. This can be used in the core module or delta module.
+
 ```java
 public class DisbursementFactory {
     private static final Logger LOGGER = Logger.getLogger(DisbursementFactory.class.getName());
@@ -128,6 +132,8 @@ public class DisbursementResourceFactory {
 ```
 
 #### `DisbursementServiceFactory` class
+The `DisbursementResourceComponent` is responsible for creating Service Layer objects, which is the part that contains the business logic for Disbursement.
+
 ```java
 public class DisbursementServiceFactory {
     private static final Logger LOGGER = Logger.getLogger(DisbursementServiceFactory.class.getName());
@@ -198,6 +204,8 @@ public interface Disbursement {
 ```
 
 #### `DisbursementResourceComponent` Class
+The `DisbursementResourceComponent` is to create Resource Layer objects that handle communication between the service and the user.
+
 The abstract class `DisbursementComponent`, which serves as the base entity and includes core attributes such as `userId`, `accountNumber`, `amount`, `bankCode`, `status`, and other metadata. 
 ```java
 @Entity
