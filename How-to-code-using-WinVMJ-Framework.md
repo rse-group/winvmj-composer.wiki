@@ -10,6 +10,181 @@ To demonstrate the core module. The following picture illustrates the structure 
 
 ## Core Module Implemenatation
 
+### Factory Pattern
+
+#### `DisbursementFactory` class
+```java
+public class DisbursementFactory {
+    private static final Logger LOGGER = Logger.getLogger(DisbursementFactory.class.getName());
+
+    public DisbursementFactory() {
+
+    }
+
+    public static Disbursement createDisbursement(String fullyQualifiedName, Object... base) {
+        Disbursement record = null;
+        try {
+            Class<?> clz = Class.forName(fullyQualifiedName);
+            Constructor<?>[] constructorList = clz.getDeclaredConstructors();
+            Constructor<?> constructor = null;
+            for (int i = 0; i < constructorList.length; i++) {
+                try {
+                constructor = constructorList[i];
+                record = (Disbursement) constructor.newInstance(base);
+                i = constructorList.length;
+                } catch (IllegalArgumentException e) {
+                    if (i < constructorList.length - 1) {
+                        System.out.println("Trying other constructor");
+                        continue;
+                    } else {
+                        throw e;
+                    }
+                }
+            }
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+            LOGGER.severe("Failed to create instance of Disbursement.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Failed to run: Check your constructor argument");
+            System.exit(20);
+        } catch (ClassCastException e) {
+            e.printStackTrace();
+            LOGGER.severe("Failed to create instance of Disbursement.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Failed to cast the object");
+            System.exit(30);
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            LOGGER.severe("Failed to create instance of Disbursement.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Decorator can't be applied to the object");
+            System.exit(40);
+        } catch (Exception e) {
+            e.printStackTrace();
+            LOGGER.severe("Failed to create instance of Disbursement.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            System.exit(50);
+        }
+        return record;
+    }
+
+}
+```
+
+#### `DisbursementResourceFactory` class
+```java
+public class DisbursementResourceFactory {
+    private static final Logger LOGGER = Logger.getLogger(DisbursementResourceFactory.class.getName());
+
+    public DisbursementResourceFactory() {
+
+    }
+
+    public static DisbursementResource createDisbursementResource(String fullyQualifiedName, Object... base) {
+        DisbursementResource resource = null;
+        try {
+            Class<?> clz = Class.forName(fullyQualifiedName);
+            Constructor<?> constructor = clz.getDeclaredConstructors()[0];
+            resource = (DisbursementResource) constructor.newInstance(base);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+            LOGGER.severe("Failed to create instance of DisbursementResource.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Failed to run: Check your constructor argument");
+            System.exit(20);
+        } catch (ClassCastException e) {
+            e.printStackTrace();
+            LOGGER.severe("Failed to create instance of DisbursementResource.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Failed to cast the object");
+            System.exit(30);
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            LOGGER.severe("Failed to create instance of DisbursementResource.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Decorator can't be applied to the object");
+            System.exit(40);
+        } catch (Exception e) {
+            e.printStackTrace();
+            LOGGER.severe("Failed to create instance of DisbursementResource.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            System.exit(50);
+        }
+        return resource;
+    }
+
+    public static boolean checkConfig(String fqn, Object base) {
+        boolean isValid = true;
+        if (fqn.equals(
+                "paymentgateway.disbursement.resource.impl.DisbursementResourceImpl") ||
+            fqn.equals(
+                "paymentgateway.disbursement.resource.special.DisbursementResourceImpl")) {
+            String baseName = base.getClass().getCanonicalName();
+            isValid = baseName.equals("paymentgateway.disbursement.core.DisbursementResourceImpl");
+        }
+        return isValid;
+    }
+}
+```
+
+#### `DisbursementServiceFactory` class
+```java
+public class DisbursementServiceFactory {
+    private static final Logger LOGGER = Logger.getLogger(DisbursementServiceFactory.class.getName());
+
+    public DisbursementServiceFactory() {
+
+    }
+
+    public static DisbursementService createDisbursementService(String fullyQualifiedName, Object... base) {
+        DisbursementService record = null;
+        try {
+            Class<?> clz = Class.forName(fullyQualifiedName);
+            Constructor<?> constructor = clz.getDeclaredConstructors()[0];
+            record = (DisbursementService) constructor.newInstance(base);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+            LOGGER.severe("Failed to create instance of Disbursement.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Failed to run: Check your constructor argument");
+            System.exit(20);
+        } catch (ClassCastException e) {
+            e.printStackTrace();
+            LOGGER.severe("Failed to create instance of Disbursement.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Failed to cast the object");
+            System.exit(30);
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            LOGGER.severe("Failed to create instance of Disbursement.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Decorator can't be applied to the object");
+            System.exit(40);
+        } catch (Exception e) {
+            e.printStackTrace();
+            LOGGER.severe("Failed to create instance of Disbursement.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            System.exit(50);
+        }
+        return record;
+    }
+
+    public static boolean checkConfig(String fqn, Object base) {
+        boolean a = true;
+        if (fqn.equals(
+                "paymentgateway.disbursement.agent.DisbursementServiceImpl") ||
+            fqn.equals(
+                "paymentgateway.disbursement.international.DisbursementServiceImpl") ||
+            fqn.equals(
+                "paymentgateway.disbursement.special.DisbursementServiceImpl")) {
+            String baseku = base.getClass().getCanonicalName();
+            a = baseku.equals("paymentgateway.disbursement.core.DisbursementServiceImpl");
+        }
+        return a;
+    }
+}
+```
+
 ### Model Layer
 
 #### `Disbursement` Class
