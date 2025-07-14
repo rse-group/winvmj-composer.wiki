@@ -76,6 +76,8 @@ public class DisbursementFactory {
 ```
 
 #### `DisbursementResourceFactory` class
+The `DisbursementResourceFactory` is used after the product composition phase to create Resource Layer objects. These objects are responsible for handling communication between the service layer and the external world. It is used within the product module, where all core and delta modules have already been composed. This ensures that the Resource Layer interacts with the fully assembled product logic.
+
 ```java
 public class DisbursementResourceFactory {
     private static final Logger LOGGER = Logger.getLogger(DisbursementResourceFactory.class.getName());
@@ -132,7 +134,7 @@ public class DisbursementResourceFactory {
 ```
 
 #### `DisbursementServiceFactory` class
-The `DisbursementResourceComponent` is responsible for creating Service Layer objects, which is the part that contains the business logic for Disbursement.
+The `DisbursementServiceFactory` is responsible for creating Service Layer objects within the product module, which is the part of the system that contains the business logic for Disbursement. It is used within the product module, ensuring that the service layer operates on the fully constructed core and delta components.
 
 ```java
 public class DisbursementServiceFactory {
