@@ -15,7 +15,7 @@ The factory pattern manages object creation and ensures the correct combination 
 
 
 #### `DisbursementFactory` class
-The `DisbursementFactory` is used to create an instance of the main module which is Disbursement. This can be used in the core module or delta module.
+The `DisbursementFactory` is used to create an instance of the main module which is `Disbursement`. This can be used in the core module or delta module.
 
 ```java
 public class DisbursementFactory {
@@ -76,7 +76,7 @@ public class DisbursementFactory {
 ```
 
 #### `DisbursementResourceFactory` class
-The `DisbursementResourceFactory` is used after the product composition phase to create Resource Layer objects. These objects are responsible for handling communication between the service layer and the external world. It is used within the product module, where all core and delta modules have already been composed. This ensures that the Resource Layer interacts with the fully assembled product logic.
+The `DisbursementResourceFactory` is used after the product composition phase to create resource layer objects. These objects are responsible for handling communication between the service layer and the external world. It is used within the product module, where all core and delta modules have already been composed. This ensures that the resource layer interacts with the fully assembled product logic.
 
 ```java
 public class DisbursementResourceFactory {
@@ -134,7 +134,7 @@ public class DisbursementResourceFactory {
 ```
 
 #### `DisbursementServiceFactory` class
-The `DisbursementServiceFactory` is responsible for creating Service Layer objects within the product module, which is the part of the system that contains the business logic for Disbursement. It is used within the product module, ensuring that the service layer operates on the fully constructed core and delta components.
+The `DisbursementServiceFactory` is responsible for creating service layer objects within the product module, which is the part of the system that contains the business logic for Disbursement. It is used within the product module, ensuring that the service layer operates on the fully constructed core and delta components.
 
 ```java
 public class DisbursementServiceFactory {
@@ -196,7 +196,7 @@ public class DisbursementServiceFactory {
 ### Model Layer
 
 #### `Disbursement` Class
-The model layer of the core module begins with the `Disbursement` interface, which defines the basic contract for all disbursement entities, including common methods like `getId()` and `setId()`.
+The model layer of the core module begins with the `Disbursement` interface, which defines the basic contract for all disbursement entities, including common methods like `getId()` and `setId()` as well as methods for getting and setting other essential fields like the amount, account number, status, vendor name, vendor generated ID, and createdAt timestamp.
 ```java
 public interface Disbursement {
 	public UUID getId();
@@ -206,8 +206,6 @@ public interface Disbursement {
 ```
 
 #### `DisbursementResourceComponent` Class
-The `DisbursementResourceComponent` is to create Resource Layer objects that handle communication between the service and the user.
-
 The abstract class `DisbursementComponent`, which serves as the base entity and includes core attributes such as `userId`, `accountNumber`, `amount`, `bankCode`, `status`, and other metadata. 
 ```java
 @Entity
@@ -297,7 +295,7 @@ public class DisbursementImpl extends DisbursementComponent {
 ### Service Layer
 
 #### `DisbursementService` Interface
-Below illustrate the structure supporting the decorator pattern. The `DisbursementService` is an interface that defines the set of operations related to the disbursement processing, specifying the methods that must be implemented.
+Below illustrate the structure supporting the decorator pattern. The `DisbursementService` is an interface that defines the set of operations related to the disbursement processing, specifying the methods that must be implemented in this example is the `createDisbursement` method.
 ```java
 public interface DisbursementService {
     Disbursement createDisbursement(Map<String, Object> requestBody, Map<String, Object> response);
