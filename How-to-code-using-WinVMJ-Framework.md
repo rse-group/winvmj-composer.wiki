@@ -27,8 +27,164 @@ module accountpl.account.core {
 In this `module-info.java`, you can see that it requires only the VMJ Library and not to any other modules since this is a core module and not a delta module.
 
 #### accountpl.account package
-The accountpl.account package contains the `model` and `resource` that will be more explained later. But, accountpl.account package also contains two important files, which are the `AccountFactory.java` and `AccountResourceFactory.java`. These two files are the *Factory Pattern* that are responsible in managing object creation and ensures the correct combination of core and delta components is instantiated based on the selected configuration, including the proper ordering of multiple delta modules when needed.
- 
+The accountpl.account package contains the `model` and `resource` that will be more explained later. But, accountpl.account package also contains two important files, which are the `AccountFactory.java` and `AccountResourceFactory.java`. These two files are the **Factory Pattern** that are responsible in managing object creation and ensures the correct combination of core and delta components is instantiated based on the selected configuration, including the proper ordering of multiple delta modules when needed.
+
+`AccountFactory.java` is used to create instances of the main module, which in this case is the Account. AccountFactory can be used in core or delta module
+```
+package accountpl.account;
+
+import accountpl.account.core.Account;
+import java.lang.reflect.Constructor;
+import java.util.logging.Logger;
+
+
+
+public class AccountFactory{
+    private static final Logger LOGGER = Logger.getLogger(AccountFactory.class.getName());
+
+    public AccountFactory()
+    {
+
+    }
+
+    
+    public static Account createAccount(String fullyQualifiedName, Object ... base)
+    {
+        Account record = null;
+        if(true)
+        {
+            try {
+                Class<?> clz = Class.forName(fullyQualifiedName);
+                Constructor<?>[] constructorList = clz.getDeclaredConstructors();
+                Constructor<?> constructor = null;
+                for (int i = 0; i < constructorList.length; i++) {
+                    try {
+                        constructor = constructorList[i];
+                        System.out.println(constructor.toString());
+                        record = (Account) constructor.newInstance(base);
+                        i = constructorList.length;
+                    } catch (IllegalArgumentException e) {
+                        if (i < constructorList.length - 1) {
+                            System.out.println("Trying other constructor");
+                            continue;
+                        } else {
+                            throw e;
+                        }
+                    }
+                }
+            }
+        catch (IllegalArgumentException e)
+        {
+            LOGGER.severe("Failed to create instance of Account.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Failed to run: Check your constructor argument");
+            System.exit(20);
+        }
+        catch (ClassCastException e)
+        {   LOGGER.severe("Failed to create instance of Account.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Failed to cast the object");
+            System.exit(30);
+        }
+        catch (ClassNotFoundException e)
+        {
+            LOGGER.severe("Failed to create instance of Account.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Decorator can't be applied to the object");
+            System.exit(40);
+        }
+        catch (Exception e)
+        {
+            LOGGER.severe("Failed to create instance of Account.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            System.exit(50);
+        }
+        }
+        else
+        {
+            System.out.println("Config Fail");
+            System.exit(10);
+        }
+        return record;
+    }
+
+}
+
+```
+
+`AccountResourceFactory.java` is used to create the resource layer, which will responsible to handle communication between the interface and service layer.
+```
+package accountpl.account;
+
+import accountpl.account.core.AccountResource;
+import java.lang.reflect.Constructor;
+import java.util.logging.Logger;
+
+
+
+public class AccountResourceFactory{
+    private static final Logger LOGGER = Logger.getLogger(AccountFactory.class.getName());
+
+    public AccountResourceFactory()
+    {
+
+    }
+
+    public static AccountResource createAccountResource(String fullyQualifiedName, Object ... base)
+    {
+        AccountResource record = null;
+        if(true)
+        {
+        try {
+            Class<?> clz = Class.forName(fullyQualifiedName);
+            Constructor<?> constructor = clz.getDeclaredConstructors()[0];
+            System.out.println(constructor.toString());
+            record = (AccountResource) constructor.newInstance(base);
+        } 
+        catch (IllegalArgumentException e)
+        {
+            LOGGER.severe("Failed to create instance of Account.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Failed to run: Check your constructor argument");
+            System.exit(20);
+        }
+        catch (ClassCastException e)
+        {   LOGGER.severe("Failed to create instance of Account.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Failed to cast the object");
+            System.exit(30);
+        }
+        catch (ClassNotFoundException e)
+        {
+            LOGGER.severe("Failed to create instance of Account.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            LOGGER.severe("Decorator can't be applied to the object");
+            System.exit(40);
+        }
+        catch (Exception e)
+        {
+            LOGGER.severe("Failed to create instance of Account.");
+            LOGGER.severe("Given FQN: " + fullyQualifiedName);
+            System.exit(50);
+        }
+        }
+        else
+        {
+            System.out.println("Config Fail");
+            System.exit(10);
+        }
+        return record;
+    }
+
+}
+
+```
+
+#### model package
+
+
+#### resource package
+
 ## Payment Gateway
 To demonstrate how to implement the core and delta modules using WinVMJ Framework, we will use the Payment Gateway case study as an example, where Disbursement serves as the core module and Agent as the delta module.
 
