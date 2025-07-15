@@ -2,7 +2,12 @@
 This section will explain on how to code using WinVMJ Framework to create core and delta modules. There will be two case studies that are being used for example, which are the Bank Account and Payment Gateway case study.
 
 ## Bank Account
-To demonstrate how to implement the core and delta modules using WinVMJ Framework, we will use the Bank Account case study as the example. There is only one core module in the Bank Account case study, which is the account and the delta module used for the example is dailylimit. 
+To demonstrate how to implement the core and delta modules using WinVMJ Framework, we will use the Bank Account case study as the example. There is only one core module in the Bank Account case study, which is the account and the delta module used for the example is dailylimit.
+
+### Bank Account Core: Account
+This picture shows the structure of the account core module
+<img width="392" height="389" alt="image" src="https://github.com/user-attachments/assets/dacff261-a4e4-4639-96f9-9a2444401e54" />
+
 
 ## Payment Gateway
 To demonstrate how to implement the core and delta modules using WinVMJ Framework, we will use the Payment Gateway case study as an example, where Disbursement serves as the core module and Agent as the delta module.
@@ -12,7 +17,7 @@ To demonstrate the core module. The following picture illustrates the structure 
 <img width="399" height="522" alt="Disbursement Full Eclipse" src="https://github.com/user-attachments/assets/ebcc6525-6bb2-4d00-995a-457f9e7a319b" />
 
 
-## Core Module Implemenatation
+## Core Module Implementation
 
 ### Factory Pattern
 The factory pattern manages object creation and ensures the correct combination of core and delta components is instantiated based on the selected configuration, including the proper ordering of multiple delta modules when needed.
