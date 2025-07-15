@@ -181,7 +181,17 @@ public class AccountResourceFactory{
 ```
 
 #### model package
-
+The model package contains all classes related to the Account model itself, including interface and entity.
+- `Account.java` serves as an interface for the Account model, defining all the methods that must be implemented by any instance of Account.
+```
+public interface Account {
+	public boolean update(int x);
+	public int getBalance();
+	public void setBalance(int balance);
+	HashMap<String, Object> toHashMap();
+}
+```
+- `AccountComponent.java` implements the Account interface and provides concrete implementations for abstract methods that have consistent behavior across all types of Account. For methods whose implementations vary depending on the specific account type, the corresponding abstract methods can be left unimplemented. Additionally, AccountComponent serves as a base entity that includes the core attributes shared by all Account classes.
 
 #### resource package
 
