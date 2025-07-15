@@ -7,8 +7,25 @@ To demonstrate how to implement the core and delta modules using WinVMJ Framewor
 ### Bank Account Core: Account
 This picture shows the structure of the account core module
 <img width="392" height="389" alt="image" src="https://github.com/user-attachments/assets/dacff261-a4e4-4639-96f9-9a2444401e54" />
+- "module-info.java"
+"module-info.java" is used to define module dependencies in a Java modular application. For example, if the delta module requires implementations provided by the core module, this dependency must be explicitly declared within the module-info.java file of the delta module. 
+```
+module accountpl.account.core {
+	exports accountpl.account;
+    exports accountpl.account.core;
+	requires vmj.routing.route;
+	requires vmj.hibernate.integrator;
+	requires prices.auth.vmj;
+	requires java.logging;
+	// https://stackoverflow.com/questions/46488346/error32-13-error-cannot-access-referenceable-class-file-for-javax-naming-re/50568217
+	requires java.naming;
 
+	opens accountpl.account.core to org.hibernate.orm.core, gson;
+}
+```
+In this "module-info.java", you can see that it requires only the VMJ Library and not to any other modules since this is a core module and not a delta module.
 
+ 
 ## Payment Gateway
 To demonstrate how to implement the core and delta modules using WinVMJ Framework, we will use the Payment Gateway case study as an example, where Disbursement serves as the core module and Agent as the delta module.
 
