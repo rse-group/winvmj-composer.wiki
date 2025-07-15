@@ -1,7 +1,8 @@
 # How to code 
+This section will explain on how to code using WinVMJ Framework to create core and delta modules. There will be two case studies that are being used for example, which are the Bank Account and Payment Gateway case study.
 
 ## Bank Account
-
+To demonstrate how to implement the core and delta modules using WinVMJ Framework, we will use the Bank Account case study as the example. There is only one core module in the Bank Account case study, which is the account and the delta module used for the example is dailylimit. 
 
 ## Payment Gateway
 To demonstrate how to implement the core and delta modules using WinVMJ Framework, we will use the Payment Gateway case study as an example, where Disbursement serves as the core module and Agent as the delta module.
