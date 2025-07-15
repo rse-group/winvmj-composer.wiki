@@ -8,6 +8,7 @@ To demonstrate how to implement the core and delta modules using WinVMJ Framewor
 This picture shows the structure of the account core module
 <img width="392" height="389" alt="image" src="https://github.com/user-attachments/assets/dacff261-a4e4-4639-96f9-9a2444401e54" />
 - "module-info.java"
+
 "module-info.java" is used to define module dependencies in a Java modular application. For example, if the delta module requires implementations provided by the core module, this dependency must be explicitly declared within the module-info.java file of the delta module. 
 ```
 module accountpl.account.core {
