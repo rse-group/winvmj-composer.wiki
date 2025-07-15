@@ -19,14 +19,15 @@ module accountpl.account.core {
 	requires vmj.hibernate.integrator;
 	requires prices.auth.vmj;
 	requires java.logging;
-	// https://stackoverflow.com/questions/46488346/error32-13-error-cannot-access-referenceable-class-file-for-javax-naming-re/50568217
 	requires java.naming;
 
 	opens accountpl.account.core to org.hibernate.orm.core, gson;
 }
 ```
-In this "module-info.java", you can see that it requires only the VMJ Library and not to any other modules since this is a core module and not a delta module.
+In this `module-info.java`, you can see that it requires only the VMJ Library and not to any other modules since this is a core module and not a delta module.
 
+#### accountpl.account package
+The accountpl.account package contains the `model` and `resource` that will be more explained later. But, accountpl.account package also contains two important files, which are the `AccountFactory.java` and `AccountResourceFactory.java`. These two files are the *Factory Pattern* that are responsible in managing object creation and ensures the correct combination of core and delta components is instantiated based on the selected configuration, including the proper ordering of multiple delta modules when needed.
  
 ## Payment Gateway
 To demonstrate how to implement the core and delta modules using WinVMJ Framework, we will use the Payment Gateway case study as an example, where Disbursement serves as the core module and Agent as the delta module.
