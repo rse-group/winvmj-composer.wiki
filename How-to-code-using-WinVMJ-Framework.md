@@ -549,7 +549,110 @@ public class AccountResourceImpl extends AccountResourceComponent{
 ```
 
 ### Bank Account Delta: Dailylimit
+This picture shows the structure of the dailylimit module, which is a delta module
+<img width="369" height="205" alt="image" src="https://github.com/user-attachments/assets/09cb98bf-4185-4987-a9f8-963df0b98fc1" />
 
+#### `module-info.java`
+Similar to the `module-info.java` in the core module, `module-info.java` in the delta module is used to define module dependencies, including the corresponding core module. Since the core module for dailylimit is the accountpl.account.core, it needs to be declared within the `module-info.java` for the delta.
+```
+module accountpl.account.dailylimit {
+	requires accountpl.account.core;
+    exports accountpl.account.dailylimit;
+
+	requires vmj.routing.route;
+	requires vmj.hibernate.integrator;
+	requires prices.auth.vmj;
+	requires java.logging;
+	requires java.naming;
+
+	opens accountpl.account.dailylimit to org.hibernate.orm.core, gson;
+}
+```
+
+#### model package
+The model package contains the model implementation of the dailylimit delta module. This module enhances and modifies the core functionality of the existing AccountComponent by utilizing the Decorator Pattern. As a result, the dailylimit delta model extends from AccountDecorator, allowing it to wrap and extend the behavior of the underlying AccountComponent dynamically.
+```
+@Entity(name="account_dailylimit")
+@Table(name="account_dailylimit")
+public class AccountImpl extends AccountDecorator {
+
+	protected int dailyLimit;
+	protected int withdraw;
+	public AccountImpl() {
+		super();
+	}
+
+	public int getDailyLimit() {
+		return this.dailyLimit;
+	}
+
+	public void setDailyLimit(int dailyLimit) {
+		this.dailyLimit = dailyLimit;
+	}
+	public int getWithdraw() {
+		return this.withdraw;
+	}
+
+	public void setWithdraw(int withdraw) {
+		this.withdraw = withdraw;
+	}
+}
+```
+
+#### resource package
+The resource package contains the business logic implementation and the routing for the methods of the dailylimit delta module. This module enhances and modifies the core functionality of the existing AccountResourceComponent by utilizing the Decorator Pattern. As a result, the dailylimit delta model extends from AccountResourceDecorator, allowing it to wrap and extend the behavior of the underlying AccountResourceComponent dynamically.
+```
+public class AccountResourceImpl extends AccountResourceDecorator {
+    public AccountResourceImpl (AccountResourceComponent record) {
+    	super(record);
+    }
+
+    // @Restriced(permission = "")
+    @Route(url="call/dailylimit/save")
+    public List<HashMap<String,Object>> save(VMJExchange vmjExchange){
+		if (vmjExchange.getHttpMethod().equals("OPTIONS")) {
+			return null;
+		}
+		Account account = create(vmjExchange);
+		accountRepository.saveObject(account);
+		return getAll(vmjExchange);
+	}
+
+    public Account create(VMJExchange vmjExchange){
+		int dailyLimit = (int) vmjExchange.getRequestBodyForm("dailyLimit");
+		int withdraw = (int) vmjExchange.getRequestBodyForm("withdraw");
+		Account account = record.createAccount(vmjExchange);
+		Account deco = AccountFactory.createAccount("accountpl.dailylimit.core.AccountImpl", account, dailyLimit, withdraw);
+		return deco;
+	}
+
+	// @Restriced(permission = "")
+    @Route(url="call/dailylimit/detail")
+    public HashMap<String, Object> get(VMJExchange vmjExchange){
+		return record.getAccount(vmjExchange);
+	}
+
+	// @Restriced(permission = "")
+    @Route(url="call/dailylimit/list")
+    public List<HashMap<String,Object>> getAll(VMJExchange vmjExchange){
+    	List<Account> accountList = accountRepository.getAllObject("_impl");
+		return transformAccountListToHashMap(accountList);
+	}
+
+	// @Restriced(permission = "")
+    @Route(url="call/dailylimit/delete")
+    public List<HashMap<String,Object>> delete(VMJExchange vmjExchange){
+		if (vmjExchange.getHttpMethod().equals("OPTIONS")) {
+			return null;
+		}
+		
+		String idStr = (String) vmjExchange.getRequestBodyForm("");
+		int id = Integer.parseInt(idStr);
+		accountRepository.deleteObject(id);
+		return getAll(vmjExchange);
+	}
+}
+```
 
 ## Payment Gateway
 To demonstrate how to implement the core and delta modules using WinVMJ Framework, we will use the Payment Gateway case study as an example, where Disbursement serves as the core module and Agent as the delta module.
