@@ -337,6 +337,218 @@ public class AccountImpl extends AccountComponent {
 ```
 
 #### resource package
+The resource package contains all classes related to the business logic of Account as well as the routing for endpoints accessible when the application is running.
+- `AccountResource.java` serves as an interface defining the business logic that must be implemented by any Account component.
+```
+public interface AccountResource {
+    List<HashMap<String,Object>> saveAccount(VMJExchange vmjExchange);
+    HashMap<String, Object> updateAccount(VMJExchange vmjExchange);
+    HashMap<String, Object> getAccount(VMJExchange vmjExchange);
+    List<HashMap<String,Object>> getAllAccount(VMJExchange vmjExchange);
+    List<HashMap<String,Object>> deleteAccount(VMJExchange vmjExchange);
+}
+```
+
+- `AccountResourceComponent.java` implements the AccountResource interface and serves as an abstract base to be implemented on the implementation.
+```
+public abstract class AccountResourceComponent implements AccountResource{
+	protected RepositoryUtil<Account> accountRepository;
+
+    public AccountResourceComponent(){
+        this.accountRepository = new
+        		RepositoryUtil<Account>(accountpl.account.core.AccountComponent.class);
+    }
+
+    public abstract List<HashMap<String,Object>> saveAccount(VMJExchange vmjExchange);
+    public abstract Account createAccount(VMJExchange vmjExchange);
+    public abstract Account createAccount(VMJExchange vmjExchange, int id);
+    public abstract HashMap<String, Object> updateAccount(VMJExchange vmjExchange);
+    public abstract HashMap<String, Object> getAccount(VMJExchange vmjExchange);
+    public abstract List<HashMap<String,Object>> getAllAccount(VMJExchange vmjExchange);
+    public abstract List<HashMap<String,Object>> transformAccountListToHashMap(List<Account> AccountList);
+    public abstract List<HashMap<String,Object>> deleteAccount(VMJExchange vmjExchange);
+    public abstract HashMap<String,Object> updateBalance(VMJExchange vmjExchange);
+}
+``` 
+
+- `AccountResourceDecorator.java` extends the `AccountResourceComponent.java` to implement the Decorator pattern.
+```
+public abstract class AccountResourceDecorator extends AccountResourceComponent{
+	
+	protected AccountResourceComponent record;
+
+    public AccountResourceDecorator(AccountResourceComponent record) {
+        this.record = record;
+    }
+
+    public List<HashMap<String,Object>> saveAccount(VMJExchange vmjExchange){
+		return record.saveAccount(vmjExchange);
+	}
+
+    public Account createAccount(VMJExchange vmjExchange){
+		return record.createAccount(vmjExchange);
+	}
+
+	public Account createAccount(VMJExchange vmjExchange, int id){
+		return record.createAccount(vmjExchange, id);
+	}
+
+    public HashMap<String, Object> updateAccount(VMJExchange vmjExchange){
+		return record.updateAccount(vmjExchange);
+	}
+
+    public HashMap<String, Object> getAccount(VMJExchange vmjExchange){
+		return record.getAccount(vmjExchange);
+	}
+
+    public List<HashMap<String,Object>> getAllAccount(VMJExchange vmjExchange){
+		return record.getAllAccount(vmjExchange);
+	}
+
+    public List<HashMap<String,Object>> transformAccountListToHashMap(List<Account> accountList){
+		return record.transformAccountListToHashMap(accountList);
+	}
+
+    public List<HashMap<String,Object>> deleteAccount(VMJExchange vmjExchange){
+		return record.deleteAccount(vmjExchange);
+	}
+    
+    public HashMap<String, Object> updateBalance(VMJExchange vmjExchange){
+		return record.updateAccount(vmjExchange);
+	}
+}
+```
+
+- `AccountResourceImpl.java` is responsible to provide concrete implementation of business logic and also the routing for each method, which is represented by using the @Route annotation.
+```
+public class AccountResourceImpl extends AccountResourceComponent{
+
+	// @Restriced(permission = "")
+    @Route(url="call/account/save")
+    public List<HashMap<String,Object>> saveAccount(VMJExchange vmjExchange){
+		if (vmjExchange.getHttpMethod().equals("OPTIONS")) {
+			return null;
+		}
+		Account account = createAccount(vmjExchange);
+		accountRepository.saveObject(account);
+		return getAllAccount(vmjExchange);
+	}
+
+    public Account createAccount(VMJExchange vmjExchange){
+		String balanceStr = (String) vmjExchange.getRequestBodyForm("balance");
+		int balance = Integer.parseInt(balanceStr);
+
+		String idStr = (String) vmjExchange.getRequestBodyForm("id_account");
+		int id_account = Integer.parseInt(idStr);
+
+		
+		Account account = AccountFactory.createAccount("accountpl.account.core.AccountImpl", balance, id_account);
+			return account;
+	}
+
+	public Account createAccount(VMJExchange vmjExchange, int id){
+		if (vmjExchange.getHttpMethod().equals("OPTIONS")) {
+			return null;
+		}
+		String balanceStr = (String) vmjExchange.getRequestBodyForm("balance");
+		int balance = Integer.parseInt(balanceStr);
+		
+		Account account = AccountFactory.createAccount("accountpl.account.core.AccountImpl", balance);
+			return account;
+	}
+
+
+    // @Restriced(permission = "")
+    @Route(url="call/account/update")
+    public HashMap<String, Object> updateAccount(VMJExchange vmjExchange){
+		if (vmjExchange.getHttpMethod().equals("OPTIONS")) {
+			return null;
+		}
+		String idStr = (String) vmjExchange.getRequestBodyForm("id_account");
+		int id = Integer.parseInt(idStr);
+		Account account = accountRepository.getObject(id);
+
+		String balanceStr = (String) vmjExchange.getRequestBodyForm("balance");
+		account.setBalance(Integer.parseInt(balanceStr));
+
+		accountRepository.updateObject(account);
+
+		account = accountRepository.getObject(id);
+        return account.toHashMap();
+		
+	}
+
+	// @Restriced(permission = "")
+    @Route(url="call/account/detail")
+    public HashMap<String, Object> getAccount(VMJExchange vmjExchange){
+		if (vmjExchange.getHttpMethod().equals("OPTIONS")) {
+			return null;
+		}
+		String idStr = vmjExchange.getGETParam("id_account"); 
+		int id = Integer.parseInt(idStr);
+		Account account = accountRepository.getObject(id);
+		return account.toHashMap();
+	}
+
+	// @Restriced(permission = "")
+    @Route(url="call/account/list")
+    public List<HashMap<String,Object>> getAllAccount(VMJExchange vmjExchange){
+		List<Account> accountList = accountRepository.getAllObject("account_impl", AccountImpl.class.getName());
+		System.out.println(accountList);
+		return transformAccountListToHashMap(accountList);
+	}
+
+    public List<HashMap<String,Object>> transformAccountListToHashMap(List<Account> accountList){
+		List<HashMap<String,Object>> resultList = new ArrayList<HashMap<String,Object>>();
+        for(int i = 0; i < accountList.size(); i++) {
+            resultList.add(accountList.get(i).toHashMap());
+        }
+
+        return resultList;
+	}
+
+	// @Restriced(permission = "")
+    @Route(url="call/account/delete")
+    public List<HashMap<String,Object>> deleteAccount(VMJExchange vmjExchange){
+		if (vmjExchange.getHttpMethod().equals("OPTIONS")) {
+			return null;
+		}
+		String idStr = (String) vmjExchange.getRequestBodyForm("id_account");
+		int id = Integer.parseInt(idStr);
+		accountRepository.deleteObject(id);
+		return getAllAccount(vmjExchange);
+	}
+
+    @Route(url="call/account/balanceupdate")
+	public HashMap<String,Object> updateBalance(VMJExchange vmjExchange) {
+		if (vmjExchange.getHttpMethod().equals("OPTIONS")) {
+			return null;
+		}
+		String idStr = (String) vmjExchange.getRequestBodyForm("id_account");
+		int id = Integer.parseInt(idStr);
+		Account account = accountRepository.getObject(id);
+		int nowbalance = account.getBalance();
+
+		String amountStr = (String) vmjExchange.getRequestBodyForm("amount");
+		int amount = Integer.parseInt(amountStr);
+		
+		int total = nowbalance + amount;
+		if (total < 0)
+			System.out.println("Transaction Failed");
+		else {
+			System.out.println("Transaction Success");
+			account.setBalance(total);
+		}
+
+		accountRepository.updateObject(account);
+		account = accountRepository.getObject(id);
+        return account.toHashMap();
+	}
+
+}
+```
+
+### Bank Account Delta: Dailylimit
 
 ## Payment Gateway
 To demonstrate how to implement the core and delta modules using WinVMJ Framework, we will use the Payment Gateway case study as an example, where Disbursement serves as the core module and Agent as the delta module.
