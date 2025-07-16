@@ -192,6 +192,149 @@ public interface Account {
 }
 ```
 - `AccountComponent.java` implements the Account interface and provides concrete implementations for abstract methods that have consistent behavior across all types of Account. For methods whose implementations vary depending on the specific account type, the corresponding abstract methods can be left unimplemented. Additionally, AccountComponent serves as a base entity that includes the core attributes shared by all Account classes.
+```
+@Entity
+@Table(name="account_comp")
+@Inheritance(strategy = InheritanceType.JOINED)
+public abstract class AccountComponent implements Account{
+	
+	@Id
+	protected int id_account; 
+	protected int balance;
+	protected String objectName = AccountImpl.class.getName();
+
+	public int getId_account() {
+		return this.id_account;
+	}
+
+	public void setId_account(int id_account) {
+		this.id_account = id_account;
+	}
+	
+
+	public int getBalance() {
+		return this.balance;
+	}
+
+	public void setBalance(int balance) {
+		this.balance = balance;
+	}
+
+	public abstract boolean update(int x);
+
+	@Override
+    public String toString() {
+        return "{" +
+            " id_account='" + getId_account() + "'" +
+            ", balance='" + getBalance() + "'" +
+            "}";
+    }
+
+    public HashMap<String, Object> toHashMap() {
+        HashMap<String, Object> accountMap = new HashMap<String,Object>();
+        accountMap.put("id_account", getId_account());
+        accountMap.put("balance", getBalance());
+        return accountMap;
+    }
+}
+```
+- `AccountDecorator.java` extends the `AccountComponent.java` to implement the Decorator pattern, enabling subclasses to enhance or override the behavior of the base component while preserving its original functionality.
+```
+@MappedSuperclass
+public abstract class AccountDecorator extends AccountComponent{
+	
+    @OneToOne(cascade=CascadeType.ALL)
+	protected AccountComponent record;
+		
+	public AccountDecorator (AccountComponent record, String objectName) {
+		this.record = record;
+        Random r = new Random();
+		this.id_account = Math.abs(r.nextInt());
+		this.record.objectName = objectName;
+	}
+
+	public AccountDecorator(int id_account, AccountComponent record) {
+        this.id_account= id_account;
+        this.record = record;
+    }
+
+    public AccountDecorator() {
+        super();
+        this.record = new AccountImpl();
+        Random r = new Random();
+		this.id_account = Math.abs(r.nextInt());
+    }
+
+	public int getBalance() {
+		return this.record.getBalance();
+	}
+	public void setBalance(int balance) {
+		this.record.setBalance(balance);
+	}
+	
+	public int getId_account() {
+		return this.record.getId_account();
+	}
+	public void setId_account(int id_account) {
+		this.record.setId_account(id_account);
+	}
+
+    public AccountComponent getRecord() {
+        return this.record;
+    }
+
+    public void setRecord(AccountComponent record) {
+        this.record = record;
+    }
+    
+	public boolean update(int x) {
+		return record.update(x);
+	}
+
+	public HashMap<String, Object> toHashMap() {
+        return this.record.toHashMap();
+    }
+}
+```
+- `AccountImpl.java` is responsible to provide concrete implementation and is used in the core module to represent the Account record.
+```
+@Entity(name="account_impl")
+@Table(name="account_impl")
+public class AccountImpl extends AccountComponent {
+
+
+	public AccountImpl(int balance, int id_account) {
+		this.balance = balance;
+		this.id_account = id_account;
+		this.objectName = AccountImpl.class.getName();
+	}
+	
+	public AccountImpl(int balance) {
+		Random r = new Random();
+		this.id_account = Math.abs(r.nextInt());
+		this.balance = balance;
+		this.objectName = AccountImpl.class.getName();
+	}
+
+	public AccountImpl()
+	{
+		Random r = new Random();
+		this.id_account = Math.abs(r.nextInt());
+        this.balance = 0;
+        this.objectName = AccountImpl.class.getName();
+	}
+
+
+	public boolean update(int x) {
+		int newBalance = balance + x;
+		if (newBalance < 0)
+			return false;
+		balance = newBalance;
+		return true;
+	}
+
+}
+```
 
 #### resource package
 
