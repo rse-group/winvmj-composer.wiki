@@ -550,6 +550,7 @@ public class AccountResourceImpl extends AccountResourceComponent{
 
 ### Bank Account Delta: Dailylimit
 
+
 ## Payment Gateway
 To demonstrate how to implement the core and delta modules using WinVMJ Framework, we will use the Payment Gateway case study as an example, where Disbursement serves as the core module and Agent as the delta module.
 
